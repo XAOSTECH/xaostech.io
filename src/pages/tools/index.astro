@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="XAOSTECH Tools" description="Tooling and open-source projects from XAOSTECH">
+  <main class="tools-page">
+    <section class="hero">
+      <h1>Tools</h1>
+      <p>Discover XAOSTECH tooling, source code, and release artefacts.</p>
+    </section>
+
+    <section class="cards">
+      <a class="card" href="/tools/foss">
+        <h2>FOSS catalogue</h2>
+        <p>Open-source tools with repository metadata, embedded README docs, and latest release assets.</p>
+        <span>Open /tools/foss →</span>
+      </a>
+      <a class="card" href="https://github.com/XAOSTECH" target="_blank" rel="noopener noreferrer">
+        <h2>GitHub organisation</h2>
+        <p>Full source tree for platform services, infrastructure, and utility projects.</p>
+        <span>Open GitHub →</span>
+      </a>
+      <a class="card" href="https://portfolio.xaostech.io#foss" target="_blank" rel="noopener noreferrer">
+        <h2>Portfolio referral</h2>
+        <p>Portfolio now links to this tools catalogue for shared listing and discovery.</p>
+        <span>Open portfolio FOSS section →</span>
+      </a>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .tools-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero {
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 0.6rem;
+    color: #ffbe0b;
+  }
+
+  .hero p {
+    color: #c8c8c8;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    display: block;
+    padding: 1.2rem;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    background: #ffffff08;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .card:hover {
+    border-color: #ffbe0b;
+    transform: translateY(-2px);
+  }
+
+  .card h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .card p {
+    color: #c8c8c8;
+    margin-bottom: 0.8rem;
+  }
+
+  .card span {
+    color: #ffbe0b;
+  }
+</style>

@@ -67,6 +67,8 @@ Landing page & main website for **xaostech.io**:
 - React components for interactivity
 - Three.js animations
 - Links to worker services (blog, portfolio, etc.)
+- Tools catalogue pages at `/tools` and `/tools/foss`
+- Bubble-side account bridge routes for protected API/edu data polling
 
 ### Why xaostech.io?
 
@@ -84,6 +86,7 @@ Root domain landing page. Handles:
 - 📱 **Responsive Design** - Mobile-optimized
 - ⚡ **Static Generation** - Astro SSG
 - 🔍 **SEO Optimized** - Meta tags, OG images
+- 🧰 **Tools Catalogue** - `/tools/foss` with GitHub README and release metadata
 
 ---
 

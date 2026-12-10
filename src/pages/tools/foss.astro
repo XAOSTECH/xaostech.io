@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import fossTools from '../../../../shared/data/foss-tools.json';
+---
+
+<BaseLayout title="XAOSTECH FOSS tools" description="Open-source tools from XAOSTECH with embedded docs and releases">
+  <main class="foss-page">
+    <header class="foss-header">
+      <h1>FOSS tools</h1>
+      <p>Repository metadata, README excerpts, and latest release assets are fetched live from GitHub.</p>
+    </header>
+
+    <section class="foss-grid">
+      {fossTools.map((tool) => (
+        <article class="tool-card" id={tool.slug} data-repo={tool.repo}>
+          <div class="top">
+            <h2>{tool.name}</h2>
+            <a href={`https://github.com/${tool.repo}`} target="_blank" rel="noopener noreferrer">{tool.repo}</a>
+          </div>
+          <p>{tool.description}</p>
+          <div class="tags">
+            {tool.tags.map((tag) => (
+              <span>{tag}</span>
+            ))}
+          </div>
+
+          <div class="release" data-role="release">Loading release data…</div>
+
+          <details>
+            <summary>README excerpt</summary>
+            <pre data-role="readme">Loading README…</pre>
+          </details>
+        </article>
+      ))}
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  async function loadToolCard(card) {
+    const repo = card.dataset.repo;
+    if (!repo) return;
+
+    const releaseNode = card.querySelector('[data-role="release"]');
+    const readmeNode = card.querySelector('[data-role="readme"]');
+
+    try {
+      const [repoRes, releaseRes, readmeRes] = await Promise.all([
+        fetch(`https://api.github.com/repos/${repo}`),
+        fetch(`https://api.github.com/repos/${repo}/releases/latest`),
+        fetch(`https://api.github.com/repos/${repo}/readme`),
+      ]);
+
+      const repoJson = repoRes.ok ? await repoRes.json() : null;
+      const releaseJson = releaseRes.ok ? await releaseRes.json() : null;
+      const readmeJson = readmeRes.ok ? await readmeRes.json() : null;
+
+      if (repoJson?.description) {
+        const paragraph = card.querySelector('p');
+        if (paragraph) paragraph.textContent = repoJson.description;
+      }
+
+      if (releaseJson && releaseJson.tag_name) {
+        const assets = Array.isArray(releaseJson.assets) ? releaseJson.assets : [];
+        const assetLinks = assets.map((asset) => {
+          const digest = asset.digest ? ` (${asset.digest})` : '';
+          return `<li><a href="${asset.browser_download_url}" target="_blank" rel="noopener noreferrer">${asset.name}</a>${digest}</li>`;
+        }).join('');
+        const sourceLinks = `
+          <li><a href="${releaseJson.zipball_url}" target="_blank" rel="noopener noreferrer">Source ZIP</a></li>
+          <li><a href="${releaseJson.tarball_url}" target="_blank" rel="noopener noreferrer">Source TAR</a></li>
+        `;
+
+        releaseNode.innerHTML = `
+          <strong>Latest release:</strong> ${releaseJson.tag_name}<br>
+          <small>Target commit: ${releaseJson.target_commitish || 'n/a'}</small>
+          <ul>${assetLinks || sourceLinks}</ul>
+        `;
+      } else {
+        releaseNode.textContent = 'No published release found on GitHub.';
+      }
+
+      if (readmeJson?.content) {
+        const decoded = atob(readmeJson.content.replace(/\n/g, ''));
+        const trimmed = decoded.length > 5000 ? decoded.slice(0, 5000) + '\n\n... (truncated)' : decoded;
+        readmeNode.textContent = trimmed;
+      } else {
+        readmeNode.textContent = 'README not available via GitHub API.';
+      }
+    } catch (error) {
+      releaseNode.textContent = 'GitHub metadata unavailable right now.';
+      readmeNode.textContent = 'README unavailable right now.';
+    }
+  }
+
+  document.querySelectorAll('.tool-card').forEach((card) => {
+    loadToolCard(card);
+  });
+</script>
+
+<style>
+  .foss-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .foss-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .foss-header h1 {
+    color: #ffbe0b;
+    margin-bottom: 0.6rem;
+  }
+
+  .foss-header p {
+    color: #c8c8c8;
+  }
+
+  .foss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-card {
+    border: 1px solid #ffffff24;
+    border-radius: 12px;
+    padding: 1rem;
+    background: #ffffff08;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+  }
+
+  .top h2 {
+    font-size: 1.2rem;
+  }
+
+  .top a {
+    color: #00d4ff;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.8rem 0;
+  }
+
+  .tags span {
+    padding: 0.2rem 0.45rem;
+    border: 1px solid #ffffff30;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: #c8c8c8;
+  }
+
+  .release ul {
+    margin: 0.5rem 0 0 1.2rem;
+  }
+
+  .release li {
+    margin-bottom: 0.3rem;
+  }
+
+  .release a {
+    color: #ffbe0b;
+    text-decoration: none;
+  }
+
+  details {
+    margin-top: 0.9rem;
+  }
+
+  summary {
+    cursor: pointer;
+    color: #00d4ff;
+  }
+
+  pre {
+    margin-top: 0.8rem;
+    padding: 0.8rem;
+    border-radius: 8px;
+    background: #0c0c14;
+    border: 1px solid #ffffff18;
+    white-space: pre-wrap;
+    max-height: 360px;
+    overflow: auto;
+    font-size: 0.78rem;
+  }
+</style>
