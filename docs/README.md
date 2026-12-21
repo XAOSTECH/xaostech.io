@@ -55,8 +55,8 @@
 - [Contributing](#-contributing)
 - [Roadmap](#-roadmap)
 - [Support](#-support)
-- [License](#-license)
-- [Acknowledgments](#-acknowledgments)
+- [Licence](#-licence)
+- [Acknowledgements](#-acknowledgements)
 
 ---
 
@@ -83,9 +83,9 @@ Root domain landing page. Handles:
 
 - 🎨 **React Components** - Reusable UI elements
 - 🌀 **Three.js Animations** - Eye-catching visuals
-- 📱 **Responsive Design** - Mobile-optimized
+- 📱 **Responsive Design** - Mobile-optimised
 - ⚡ **Static Generation** - Astro SSG
-- 🔍 **SEO Optimized** - Meta tags, OG images
+- 🔍 **SEO Optimised** - Meta tags, OG images
 - 🧰 **Tools Catalogue** - `/tools/foss` with GitHub README and release metadata
 
 ---
@@ -245,13 +245,13 @@ See the [open issues](https://github.com/XAOSTECH/xaostech.io/issues) for a full
 
 ---
 
-## 📄 License
+## 📄 Licence
 
 Distributed under the GPL-3.0 License. See [`LICENSE`](LICENSE) for more information.
 
 ---
 
-## 🙏 Acknowledgments
+## 🙏 Acknowledgements
 
 - {{ACKNOWLEDGMENT_1}}
 - {{ACKNOWLEDGMENT_2}}
